@@ -1,0 +1,1 @@
+Bienvenido a la wiki del proyecto! En la pagina de sintaxis podes revisar la sintaxis del lenguaje.
