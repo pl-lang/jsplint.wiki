@@ -1,20 +1,22 @@
 # Sintaxis
-En este lenguaje todos los programas estan divididos en modulos. Los modulos son porciones de codigo que solucionan una
-parte del problema que queremos resolver. Dividir un programa en modulos facilita su lectura y comprension. Todos los programas
-tienen que tener un modulo principal donde inicie la ejecucion:
+En este lenguaje todos los programas están divididos en módulos. Los módulos son porciones de código que solucionan una
+parte del problema que queremos resolver. Dividir un programa en módulos facilita su lectura y comprensión. Todos los programas
+tienen que tener un modulo principal donde inicie la ejecución:
 
 ```
 variables
-    // aca se declaran las variables
+    // acá se declaran las variables
 inicio
-    // aca se escriben los enunciados del modulo
+    // acá se escriben los enunciados del modulo
 fin
 ```
 
-El encabezado del modulo principal es, simplemente, la palabra `variables`. La declaracion de variables es sencilla, solo hay que escribir
-un tipo de datos, el nombre de la variable, y, si la variable es un arreglo, sus dimensiones. Los tipos de datos son: entero, real, logico,
-y caracter. Los primeros dos representan numeros sin y con decimales, respectivamente, el tipo logico representa a los valores `verdadero` y 
-`falso`, y el tipo caracter representa a un caracter cualquiera. En una sola linea se puede declarar cualquier cantidad de variables e inclusive
+**Nota: las lineas que empiezan con doble barra (//) representan comentarios. Los comentarios son completamente ignorados por el compilador. Sirven para anotar partes del programa para facilitar su lectura o aclarar su funcionamiento.**
+
+El encabezado del modulo principal es, simplemente, la palabra `variables`. La declaración de variables es sencilla, solo hay que escribir
+un tipo de datos, el nombre de la variable, y, si la variable es un arreglo, sus dimensiones. Los tipos de datos son: `entero`, `real`, `logico`,
+y carácter. Los primeros dos representan números sin y con decimales, respectivamente, el tipo `logico` representa a los valores `verdadero` y 
+`falso`, y el tipo `caracter ` representa a un carácter cualquiera. En una sola linea se puede declarar cualquier cantidad de variables e inclusive
 se pueden declarar variables de tipos diferentes. 
 
 #### Ejemplo:
@@ -36,24 +38,24 @@ corchetes.
 
 Los enunciados que se pueden usar en un programa son de tres tipos:
 
-* Asignacion
+* Asignación
 * Llamada
 * Estructura de control
 
 ### Como llamar a un modulo
 
-Para llamar a un modulo solo basta con escribir su nombre y los argumentos que hay que pasarle entre parentesis y separados por comas:
+Para llamar a un modulo solo basta con escribir su nombre y los argumentos que hay que pasarle entre paréntesis y separados por comas:
 
 ```
 escribir("hola", "mundo")
 leer(nombre, edad)
 ```
 
-`escribir` y `leer` son dos modulos especiales provistos por el lenguaje. Son especiales en el sentido de que sus nombres estan reservados (no pueden usarse
+`escribir` y `leer` son dos módulos especiales provistos por el lenguaje. Son especiales en el sentido de que sus nombres están reservados (no pueden usarse
 como nombres de variable o modulo). `escribir` toma una cantidad indefinida de valores o invocaciones de variable como argumentos y muestra sus valores en pantalla.
 `leer` toma una cantidad indefinida de nombres de variable como argumento, luego pide que el usuario ingrese un dato por cada variable y lo guarda en ella.
 
-### Asignacion
+### Asignación
 
 Se asigna un valor a una variable de la siguiente manera:
 
@@ -61,7 +63,7 @@ Se asigna un valor a una variable de la siguiente manera:
 mi_variable <- 78
 ```
 
-Es decir, del lado izquierdo del operador de asignacion `<-` va el nombre de la variable y del lado derecho el valor que se desea asignarle. La asignacion de un valor a una
+Es decir, del lado izquierdo del operador de asignación `<-` va el nombre de la variable y del lado derecho el valor que se desea asignarle. La asignación de un valor a una
 celda de un arreglo es similar:
 
 ```
@@ -70,7 +72,7 @@ matriz[1, 2] <- verdadero
 arreglo[2, 3, 1] <- 2.78
 ```
 
-La unica diferencia es que, seguido del nombre del arreglo, hay que especificar en que posicion hay que almacenar el dato utilizando una lista de indices entre corchetes. Se pueden
+La única diferencia es que, seguido del nombre del arreglo, hay que especificar en que posición hay que almacenar el dato utilizando una lista de indices entre corchetes. Se pueden
 copiar los contenidos de un arreglo a otro siempre y cuando estos tengan el mismo tamaño. El siguiente programa ilustra qué es posible y qué no:
 
 ```
@@ -85,15 +87,15 @@ inicio
 
     vector_B <- matriz_A[1] // OK: se copian los datos de la primer fila de la matriz_A al vector B
 
-    matriz_A <- matriz_B // ERROR: la 2 dimension de las matrices no coincide
+    matriz_A <- matriz_B // ERROR: la 2da dimensión de las matrices no coincide
 
     arreglo <- matriz_A // ERROR: arreglo tiene 3 dimensiones y matriz_A tiene 2, no se puede hacer la copia
 fin
 ```
 
-Otra condicion para que la asignacion se pueda realizar es que los tipos de la variable que recibe el valor y el tipo del valor sean compatibles. Una variable de tipo real puede tomar
-numeros con y sin decimales, pero una variable de tipo entero solo acepta numeros sin decimales. Una variable de tipo logico no puede almacenar el numero 42, un valor de tipo real o entero
-(segun como se lo mire). Por ultimo estan las cadenas. Una cadena es un vector de caracteres. Las cadenas pueden aceptar una cadena de menor longitud si y solo si esta es una cadena literal.
+Otra condición para que la asignación se pueda realizar es que los tipos de la variable que recibe el valor y el tipo del valor sean compatibles. Una variable de tipo real puede tomar
+números con y sin decimales, pero una variable de tipo entero solo acepta números sin decimales. Una variable de tipo `logico` no puede almacenar el número 42, un valor de tipo real o entero
+(según como se lo mire). Por ultimo están las cadenas. Una cadena es un vector de caracteres. Las cadenas pueden aceptar una cadena de menor longitud si y solo si esta es una cadena literal.
 Por ejemplo:
 
 ```
@@ -106,7 +108,7 @@ inicio
 fin
 ```
 
-Entonces lo unico que hace diferente a una cadena de cualquier otro vector es que se le pueden asignar cadenas literales de una vez (en lugar de tener que almacenar letra a letra). A parte de eso
+Entonces lo único que hace diferente a una cadena de cualquier otro vector es que se le pueden asignar cadenas literales de una vez (en lugar de tener que almacenar letra a letra). A parte de eso
 las reglas son las mismas que para cualquier otro vector: los tipos del vector del lado izquierdo y derecho deben ser compatibles y los vectores deben tener el mismo tamaño.
 
 ### Estructuras de control
@@ -127,9 +129,9 @@ Sirve para realizar condicionalmente un grupo de enunciados, tiene la siguiente 
     finsi
 ```
 
-La condicion debe ser una expresion que se reduce a un valor de tipo logico y los enunciados se ejecutan si esta es verdadera.
+La condición debe ser una expresión que se reduce a un valor de tipo `logico` y los enunciados se ejecutan si esta es verdadera.
 
-Opcionalemente puede incluir un grupo de enunciados que se ejecuta si la condicion resulta ser falsa.
+Opcionalemente puede incluir un grupo de enunciados que se ejecuta si la condición resulta ser falsa.
 
 ```
     si (condicion) entonces
@@ -158,8 +160,8 @@ el bucle va a terminar. No hay posibilidad de que se convierta en un bucle infin
 
 ## mientras...
 
-Esta estructura tambien es repetitiva y esta controlada por una condicion cualquiera. Si la condicion es verdadera sus enunciados se ejecutan y si no se los saltea.
-La estructura repite sus enunciados hasta que la condicion se evalue a `falso`, por lo cual es importante asegurarse de que el bucle terminará eventualmente.
+Esta estructura también es repetitiva y esta controlada por una condición cualquiera. Si la condición es verdadera sus enunciados se ejecutan y si no se los saltea.
+La estructura repite sus enunciados hasta que la condición se evalue a `falso`, por lo cual es importante asegurarse de que el bucle terminará eventualmente.
 
 ```
     mientras (condicion)
@@ -169,8 +171,8 @@ La estructura repite sus enunciados hasta que la condicion se evalue a `falso`, 
 
 # repetir...hasta
 
-Tambien es una estructura repetitiva controlada por una condicion. Sus enunciados se ejecutaran siempre y cuando la condicion sea falsa. Cuando la condicion se vuelve verdadera
-la ejecucion se sale de la estructura.
+Cambien es una estructura repetitiva controlada por una condición. Sus enunciados se ejecutaran siempre y cuando la condición sea falsa. Cuando la condición se vuelve verdadera
+la ejecución se sale de la estructura.
 
 ```
     repetir
@@ -178,14 +180,14 @@ la ejecucion se sale de la estructura.
     hasta que (condicion)
 ```
 
-## Modulos
+## Módulos
 
-El lenguaje tambien permite que el programador defina sus propios modulos. Hay dos tipos de modulos: funciones y procedimientos. La principal diferencia entre ellos es que las funciones
-devuelven un valor lo que significa que pueden utilizarse como parte de una expresion. Los procedimientos, por otro lado, no retornan ningun valor directamente, aunque si lo pueden hacer
-a traves de parametros tomados por referencia. En general, las funciones se utilizan para hacer calculos que retornen un valor y los procedimientos para encapsular una serie de operaciones.
-Una funcion se utilizaria para representar a, valga la redundancia, una funcion matematica, y un procedimiento se usaria para encapsular la operacion de ornar un vector de numeros o letras.
+El lenguaje también permite que el programador defina sus propios módulos. Hay dos tipos de módulos: funciones y procedimientos. La principal diferencia entre ellos es que las funciones
+devuelven un valor lo que significa que pueden utilizarse como parte de una expresión. Los procedimientos, por otro lado, no retornan ningún valor directamente, aunque si lo pueden hacer
+a través de parámetros tomados por referencia. En general, las funciones se utilizan para hacer cálculos que retornen un valor y los procedimientos para encapsular una serie de operaciones.
+Una función se utilizaría para representar a, valga la redundancia, una función matemática, y un procedimiento se usaría para encapsular la operación de ordenar un vector de números o letras.
 
-Los modulos siempre se escriben luego del modulo principal, es decir, luego de la palabra `fin`. Tienen la siguiente sintaxis:
+Los módulos siempre se escriben luego del modulo principal, es decir, luego de la palabra `fin`. Tienen la siguiente sintaxis:
 
 ```
 // Esto es una funcion
@@ -205,5 +207,5 @@ inicio
 finprocedimiento
 ```
 
-Las funciones siempre deben devolver un valor, por lo cual debe aparecer, al menos una vez, el enunciado `retornar` seguido de una expresion. Durante la ejecucion, una vez que se alcanza
-el enunciado `retornar` la funcion devuelve el valor de su expresion y la ejecucion vuelve al modulo que llamó a la funcion.
+Las funciones siempre deben devolver un valor, por lo cual debe aparecer, al menos una vez, el enunciado `retornar` seguido de una expresión. Durante la ejecución, una vez que se alcanza
+el enunciado `retornar` la función devuelve el valor de su expresión y la ejecución vuelve al modulo que llamó a la función.
